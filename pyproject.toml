@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eval-gate"
+version = "0.1.0"
+description = "Deterministic PR merge gate for LLM prompt & model migrations: diffs accuracy, latency, cost, and tool-call drift."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Rashid", email = "metopq@users.noreply.github.com"}]
+keywords = ["llm-evals", "ci-cd", "github-actions", "ai-agents", "regression-testing", "python"]
+dependencies = []
+
+[project.scripts]
+eval-gate = "eval_gate.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["eval_gate*"]
