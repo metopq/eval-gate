@@ -1,17 +1,34 @@
 name: "Eval Gate PR Check"
-description: "Diff baseline vs candidate LLM eval runs on accuracy, cost, latency, and tool-call drift."
+description: "Deterministic PR merge gate comparing baseline vs candidate LLM eval runs for accuracy, cost, latency, and tool-call drift."
+author: "Rashid (metopq)"
 branding:
   icon: "check-circle"
   color: "green"
 inputs:
   baseline:
+    description: "Path to baseline JSONL eval results."
     required: true
-    description: "Path to baseline JSONL eval results"
   candidate:
+    description: "Path to candidate JSONL eval results."
     required: true
-    description: "Path to candidate JSONL eval results"
+  max_pass_drop:
+    description: "Maximum tolerated pass-rate drop in percentage points."
+    required: false
+    default: "0.0"
+  max_cost_increase:
+    description: "Maximum tolerated cost increase in percent."
+    required: false
+    default: "15.0"
+  format:
+    description: "Output format: markdown or json."
+    required: false
+    default: "markdown"
 runs:
   using: "composite"
   steps:
-    - shell: bash
-      run: python3 -m eval_gate.cli --baseline "${{ inputs.baseline }}" --candidate "${{ inputs.candidate }}" --format markdown
+    - name: Run eval-gate comparison
+      shell: bash
+      env:
+        PYTHONPATH: "${{ github.action_path }}"
+      run: |
+        python3 -m eval_gate.cli           --baseline "${{ inputs.baseline }}"           --candidate "${{ inputs.candidate }}"           --max-pass-drop "${{ inputs.max_pass_drop }}"           --max-cost-increase "${{ inputs.max_cost_increase }}"           --format "${{ inputs.format }}"
