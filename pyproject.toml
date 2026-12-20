@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "eval-gate"
-version = "0.1.0"
+version = "0.2.0"
 description = "Deterministic PR merge gate for LLM prompt & model migrations: diffs accuracy, latency, cost, and tool-call drift."
 readme = "README.md"
 license = {text = "MIT"}

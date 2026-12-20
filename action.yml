@@ -1,0 +1,17 @@
+name: "Eval Gate PR Check"
+description: "Diff baseline vs candidate LLM eval runs on accuracy, cost, latency, and tool-call drift."
+branding:
+  icon: "check-circle"
+  color: "green"
+inputs:
+  baseline:
+    required: true
+    description: "Path to baseline JSONL eval results"
+  candidate:
+    required: true
+    description: "Path to candidate JSONL eval results"
+runs:
+  using: "composite"
+  steps:
+    - shell: bash
+      run: python3 -m eval_gate.cli --baseline "${{ inputs.baseline }}" --candidate "${{ inputs.candidate }}" --format markdown

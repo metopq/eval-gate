@@ -1,0 +1,2 @@
+{"id":"case-1","passed":true,"cost_usd":0.01,"latency_ms":300,"tools":["search"]}
+{"id":"case-2","passed":true,"cost_usd":0.02,"latency_ms":350,"tools":["lookup"]}
